@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Memory Guardian Privacy Policy</title>
+  <style>
+    :root{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#e8edf7;background:#08111f;color-scheme:dark}body{margin:0}.wrap{max-width:820px;margin:0 auto;padding:56px 24px 80px}header{display:flex;align-items:center;gap:16px;margin-bottom:36px}.mark{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#5eead4;color:#07131d;font-weight:900}h1{font-size:36px;margin:0}header p{margin:4px 0 0;color:#94a7c0}section{padding:22px 0;border-top:1px solid #2b3f5c}h2{font-size:20px;margin:0 0 12px}p,li{color:#b5c2d4;line-height:1.65}strong{color:#e8edf7}code{color:#5eead4}.note{padding:16px;border:1px solid #2b3f5c;border-radius:12px;background:#101d31}a{color:#5eead4}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header><div class="mark">MG</div><div><h1>Memory Guardian Privacy Policy</h1><p>Effective August 15, 2026</p></div></header>
+
+  <p class="note"><strong>Summary:</strong> Memory Guardian works locally inside Chrome. It has no backend, account, analytics, advertising, telemetry, tracking, remote AI, or network requests.</p>
+
+  <section><h2>Data accessed</h2><p>Memory Guardian accesses total and available system memory and limited current-tab metadata needed for safety and ranking: tab ID, window ID, title, URL/hostname, last-access time, active, pinned, audible, discarded, and auto-discardable status.</p><p>It does not read page bodies, form contents, messages, passwords, cookies, page storage, or Chrome browsing-history records. It declares no host permissions and injects no content scripts.</p></section>
+
+  <section><h2>Why title and URL metadata are used</h2><p>The title identifies a proposed tab in the confirmation screen. The URL is reduced to a normalized hostname so protected domains can be excluded. While a rescue Preview is active, the exact current URL is retained temporarily with that local Preview so navigation—even within the same hostname—invalidates stale authorization. Full URLs are not retained in settings or rescue history. Page text and form contents are never read.</p></section>
+
+  <section><h2>Data stored locally</h2><ul><li>Mode, safety profile, minimum inactivity, notification preference, protected hostnames, and protected tab IDs.</li><li>Up to 15 recent memory snapshots.</li><li>Current pressure state and current rescue suggestions.</li><li>Short-lived reopen penalties keyed by tab ID plus hostname.</li><li>Cooldown timestamps, an expiring active preview identifier, and up to 20 consumed preview identifiers used only to reject replay.</li><li>Up to 100 rescue results retained for no more than 30 days.</li></ul><p>All data is stored in extension-isolated <code>chrome.storage.local</code>. Users can clear it from Settings. Uninstalling the extension also removes extension-local storage according to Chrome behavior.</p></section>
+
+  <section><h2>Tab rescue</h2><p>Memory Guardian does not close tabs. After explicit confirmation, it may call Chrome's <code>tabs.discard()</code> API. The tab remains visible and reloads when revisited. Reloading can remove unsaved forms or in-page state, so users should protect important tabs and domains.</p></section>
+
+  <section><h2>Transmission, sharing, and sale</h2><p>No data is transmitted, sold, rented, shared, or used for advertising, creditworthiness, or unrelated purposes. No human reviews user data.</p></section>
+
+  <section><h2>Remote code</h2><p>All executable code is packaged inside the extension. Memory Guardian does not use remote scripts, remotely hosted modules, downloaded WebAssembly, <code>eval</code>, or the <code>Function</code> constructor.</p></section>
+
+  <section><h2>Accuracy and limitations</h2><p>Memory data describes the whole system, not exact memory for each tab. Memory Guardian may reduce pressure related to inactive tabs but cannot guarantee that Chrome will not slow down, freeze, or crash.</p></section>
+
+  <section><h2>Contact</h2><p>For privacy questions, use the verified support contact or support URL shown on the Memory Guardian Chrome Web Store listing.</p></section>
+</main>
+</body>
+</html>
